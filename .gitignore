@@ -30,3 +30,5 @@ REFERENCE/Screen Recording.mov
 # Scratch / temporary build artifacts
 *.tmp
 *.log
+.vercel
+.env*

@@ -1,0 +1,14 @@
+# Exclude raw design & reference folders from Vercel upload bundle
+# (Web runtime assets are served cleanly from public/media/)
+figcraft/
+previews/
+assets/
+ICON SERVICE/
+PROFILE MARKOJAN/
+VIDEO ASSET/
+PANAOIL PROJECT/
+BARDAHL PROJECT/
+REFERENCE/
+IMAGE ASSET/
+LOGO ASSETS/
+.DS_Store
