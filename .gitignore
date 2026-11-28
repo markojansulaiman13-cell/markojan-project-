@@ -8,6 +8,14 @@
 Thumbs.db
 Desktop.ini
 
+# Next.js, Node & Vercel
+node_modules/
+.next/
+out/
+.vercel/
+npm-debug.log*
+.env*.local
+
 # Editor & IDE temporary files
 *.swp
 *.swo
