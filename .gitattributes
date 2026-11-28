@@ -1,0 +1,15 @@
+# Normalize line endings for documentation and text files
+* text=auto
+*.md text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+LICENSE text eol=lf
+
+# Treat design documents and media assets strictly as binary
+*.figcraft binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.mp4 binary
+*.mov binary

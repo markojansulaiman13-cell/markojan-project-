@@ -1,0 +1,24 @@
+# macOS & OS clutter
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+Desktop.ini
+
+# Editor & IDE temporary files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Large reference recording (>100 MB GitHub file size limit)
+# Kept locally in REFERENCE/ for motion reference during website development.
+REFERENCE/Screen Recording.mov
+
+# Scratch / temporary build artifacts
+*.tmp
+*.log
