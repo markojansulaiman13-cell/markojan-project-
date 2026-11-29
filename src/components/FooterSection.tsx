@@ -8,7 +8,7 @@ import { scrollToSection } from "./SmoothScrollProvider";
 const SOCIALS = [
   {
     name: "LinkedIn",
-    href: "https://linkedin.com",
+    href: "https://www.linkedin.com/in/fauzan-sulaiman-21b610229/",
     icon: (
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M4.98 3.5a2.48 2.48 0 1 1 0 4.96 2.48 2.48 0 0 1 0-4.96ZM3 9h4v12H3V9Zm7 0h3.8v1.65h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.58c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95V21h-4V9Z" />
@@ -17,7 +17,7 @@ const SOCIALS = [
   },
   {
     name: "Instagram",
-    href: "https://instagram.com",
+    href: "https://www.instagram.com/markojan13/",
     icon: (
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <rect x="3" y="3" width="18" height="18" rx="5" />
@@ -27,17 +27,17 @@ const SOCIALS = [
     ),
   },
   {
-    name: "GitHub",
-    href: "https://github.com/markojansulaiman13-cell",
+    name: "Behance",
+    href: "https://www.behance.net/markojan",
     icon: (
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.55-1.14-4.55-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z" />
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M8.84 10.89c1.21-.44 1.87-1.35 1.87-2.61 0-2.05-1.56-3.03-3.98-3.03H1.5v13.5h5.52c2.77 0 4.46-1.33 4.46-3.79 0-1.76-.88-3.03-2.64-3.47v-.6ZM4.3 7.45h2.08c1.05 0 1.72.42 1.72 1.32 0 .93-.63 1.39-1.69 1.39H4.3V7.45Zm2.34 9.09H4.3v-3.13h2.39c1.28 0 2.02.53 2.02 1.59 0 1.07-.75 1.54-2.07 1.54ZM15.17 6.32h5.35v1.45h-5.35V6.32Zm2.74 2.41c-3.07 0-5.13 2.18-5.13 5.19 0 3.16 2.03 5.14 5.2 5.14 2.38 0 4.13-1.15 4.74-3.18h-2.46c-.38.75-1.14 1.18-2.2 1.18-1.56 0-2.55-.86-2.67-2.46h7.52c.06-.34.09-.77.09-1.13 0-2.85-1.85-4.74-5.09-4.74Zm-2.48 4.11c.2-1.35 1.06-2.16 2.45-2.16 1.37 0 2.24.79 2.38 2.16h-4.83Z" />
       </svg>
     ),
   },
   {
     name: "Threads",
-    href: "https://threads.net",
+    href: "https://www.threads.com/@markojan13",
     icon: (
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M19 12a7 7 0 1 0-3.2 5.9" />

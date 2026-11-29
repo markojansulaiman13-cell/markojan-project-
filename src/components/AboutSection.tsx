@@ -1,15 +1,16 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 import { ScrollRevealText } from "./ScrollRevealText";
 import { scrollToSection } from "./SmoothScrollProvider";
 
-const PARTNERS = [
-  { symbol: "◆", name: "KINETA" },
-  { symbol: "◎", name: "VERDANT" },
-  { symbol: "▲", name: "SOLIS LAB" },
-  { symbol: "■", name: "MONOLITH" },
-  { symbol: "✦", name: "AETHERIA" },
+const RECENT_CLIENTS = [
+  { name: "Bardahl", src: "/media/client-bardahl.png", width: 112, height: 85, cls: "h-10 md:h-11" },
+  { name: "PanaOIL", src: "/media/client-panaoil.png", width: 130, height: 48, cls: "h-8 md:h-9" },
+  { name: "8Infini", src: "/media/client-8infini.png", width: 92, height: 46, cls: "h-7 md:h-8" },
+  { name: "Creativision", src: "/media/client-creativision.png", width: 184, height: 27, cls: "h-5 md:h-[22px]" },
+  { name: "Jejak.in", src: "/media/client-jejakin.png", width: 100, height: 40, cls: "h-7 md:h-8" },
 ];
 
 export function AboutSection() {
@@ -38,27 +39,32 @@ export function AboutSection() {
 
   return (
     <div className="relative z-10 bg-[#F7F7F5] shadow-[0_-24px_60px_rgba(8,23,64,0.06)]">
-      {/* Desktop Partner Strip — Top Edge of the Curtain */}
-      <div className="hidden border-y border-[#E2E5EC] bg-white md:block">
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-12 px-16 py-7">
-          <div className="w-[210px] shrink-0 text-[10px] font-semibold leading-[1.5] tracking-[0.08em] text-[#4B556B]">
-            CONCEPT PARTNERS &amp; STUDIO COLLABORATIONS
+      {/* Recent Work Client Logo Strip — Top Edge of the Curtain */}
+      <div className="border-y border-[#E2E5EC] bg-white">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-5 py-6 md:flex-row md:items-center md:justify-between md:gap-12 md:px-16 md:py-7">
+          <div className="shrink-0 text-[11px] font-bold leading-[1.5] tracking-[0.12em] text-[#4B556B] md:w-[150px]">
+            RECENT WORK
           </div>
           <div className="marquee-pause-hover relative flex-1 overflow-hidden">
             <div className="animate-marquee-partners items-center">
               {[0, 1].map((loop) => (
                 <div
                   key={loop}
-                  className="flex shrink-0 items-center gap-16 pr-16"
+                  className="flex shrink-0 items-center gap-12 pr-12 md:gap-16 md:pr-16"
                   aria-hidden={loop === 1}
                 >
-                  {PARTNERS.map((p) => (
+                  {RECENT_CLIENTS.map((client) => (
                     <div
-                      key={`${loop}-${p.name}`}
-                      className="flex items-center gap-2.5 text-[13px] font-bold tracking-[0.14em] text-[#8E97AB] transition-colors duration-200 hover:text-[#081740]"
+                      key={`${loop}-${client.name}`}
+                      className="flex shrink-0 items-center justify-center"
                     >
-                      <span className="text-[14px]">{p.symbol}</span>
-                      <span>{p.name}</span>
+                      <Image
+                        src={client.src}
+                        alt={client.name}
+                        width={client.width}
+                        height={client.height}
+                        className={`${client.cls} w-auto object-contain grayscale opacity-70 transition-all duration-300 hover:scale-105 hover:grayscale-0 hover:opacity-100`}
+                      />
                     </div>
                   ))}
                 </div>

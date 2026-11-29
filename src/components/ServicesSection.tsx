@@ -1,8 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from "framer-motion";
 import { ScrollRevealText } from "./ScrollRevealText";
 
 interface ServiceItem {
@@ -58,6 +64,67 @@ const SERVICES: ServiceItem[] = [
 export function ServicesSection() {
   const [activeIdx, setActiveIdx] = useState(0);
   const current = SERVICES[activeIdx];
+  const stageRef = useRef<HTMLDivElement>(null);
+  const prefersReduced = useReducedMotion();
+
+  // Smooth cursor-proximity zoom animation on the Service Visual Stage
+  const rawScale = useMotionValue(1);
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const zoomScale = useSpring(rawScale, { stiffness: 170, damping: 24, mass: 0.6 });
+  const shiftX = useSpring(rawX, { stiffness: 150, damping: 24, mass: 0.6 });
+  const shiftY = useSpring(rawY, { stiffness: 150, damping: 24, mass: 0.6 });
+
+  useEffect(() => {
+    if (prefersReduced) return;
+    const finePointer = window.matchMedia(
+      "(hover: hover) and (pointer: fine)"
+    ).matches;
+    if (!finePointer) return;
+
+    const PROXIMITY_RADIUS = 220;
+
+    const handlePointerMove = (e: PointerEvent) => {
+      const el = stageRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+
+      // Distance from pointer to nearest edge of the card (0 when inside)
+      const dx = Math.max(rect.left - e.clientX, 0, e.clientX - rect.right);
+      const dy = Math.max(rect.top - e.clientY, 0, e.clientY - rect.bottom);
+      const dist = Math.hypot(dx, dy);
+
+      if (dist < PROXIMITY_RADIUS) {
+        const proximity = 1 - dist / PROXIMITY_RADIUS; // 0 at edge of radius -> 1 inside card
+        rawScale.set(1 + proximity * 0.1);
+
+        // Subtle magnetic parallax toward cursor
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const nx = Math.max(-1, Math.min(1, (e.clientX - cx) / (rect.width / 2)));
+        const ny = Math.max(-1, Math.min(1, (e.clientY - cy) / (rect.height / 2)));
+        rawX.set(nx * 10 * proximity);
+        rawY.set(ny * 10 * proximity);
+      } else {
+        rawScale.set(1);
+        rawX.set(0);
+        rawY.set(0);
+      }
+    };
+
+    const handleLeave = () => {
+      rawScale.set(1);
+      rawX.set(0);
+      rawY.set(0);
+    };
+
+    window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    window.addEventListener("pointerleave", handleLeave);
+    return () => {
+      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("pointerleave", handleLeave);
+    };
+  }, [prefersReduced, rawScale, rawX, rawY]);
 
   return (
     <section
@@ -78,26 +145,38 @@ export function ServicesSection() {
 
         {/* Interactive Stage + List */}
         <div className="mt-10 grid grid-cols-1 items-center gap-8 lg:mt-16 lg:grid-cols-[520px_1fr] lg:gap-16">
-          {/* Left Chrome 3D Visual Stage */}
-          <div className="relative h-[320px] w-full overflow-hidden rounded-[22px] border border-[#2A2C34] bg-[#141518] md:h-[580px] md:rounded-[28px]">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={current.id}
-                initial={{ opacity: 0, scale: 0.94 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 1.03 }}
-                transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-                className="relative h-full w-full"
-              >
-                <Image
-                  src={current.image}
-                  alt={current.title}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 520px"
-                  className="object-cover"
-                />
-              </motion.div>
-            </AnimatePresence>
+          {/* Left Chrome 3D Visual Stage with Cursor-Proximity Zoom */}
+          <div
+            ref={stageRef}
+            className="relative h-[320px] w-full overflow-hidden rounded-[22px] border border-[#2A2C34] bg-[#141518] md:h-[580px] md:rounded-[28px]"
+          >
+            <motion.div
+              style={
+                prefersReduced
+                  ? undefined
+                  : { scale: zoomScale, x: shiftX, y: shiftY }
+              }
+              className="h-full w-full will-change-transform"
+            >
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={current.id}
+                  initial={{ opacity: 0, scale: 0.94 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 1.03 }}
+                  transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative h-full w-full"
+                >
+                  <Image
+                    src={current.image}
+                    alt={current.title}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 520px"
+                    className="object-cover"
+                  />
+                </motion.div>
+              </AnimatePresence>
+            </motion.div>
 
             {/* Active Pill Badge */}
             <div className="absolute bottom-5 left-5 z-10">
