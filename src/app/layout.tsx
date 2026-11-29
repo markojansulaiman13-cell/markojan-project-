@@ -3,14 +3,35 @@ import "./globals.css";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://markojanproject.com"),
   title: "MARKOJAN PROJECT — One mind. Endless ideas.",
   description:
     "Creative studio specializing in bold brand identities, memorable websites, digital experiences, and AI product systems. Jakarta · Global Reach.",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: "MARKOJAN PROJECT — One mind. Endless ideas.",
     description:
       "Creating bold identities, memorable websites, and digital experiences that stand out.",
+    url: "https://markojanproject.com",
+    siteName: "MARKOJAN PROJECT",
     type: "website",
+    images: [
+      {
+        url: "/media/showreel-poster.png",
+        width: 1920,
+        height: 1080,
+        alt: "MARKOJAN PROJECT — One mind. Endless ideas.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "MARKOJAN PROJECT — One mind. Endless ideas.",
+    description:
+      "Creating bold identities, memorable websites, and digital experiences that stand out.",
+    images: ["/media/showreel-poster.png"],
   },
 };
 
