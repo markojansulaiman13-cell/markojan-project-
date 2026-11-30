@@ -44,15 +44,6 @@ export function HeroSection() {
             </span>
           </div>
 
-          <div className="flex items-start gap-2">
-            <h1 className="text-[52px] font-black leading-[0.95] tracking-[-0.04em] text-[#081740]">
-              MARKOJAN
-            </h1>
-            <span className="mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#B8FF00] text-[13px] font-bold text-[#081740]">
-              ©
-            </span>
-          </div>
-
           <div className="relative h-[320px] w-full overflow-hidden rounded-[20px] border border-[#E2E5EC] bg-white">
             <Image
               src="/media/hero-portrait.png"
@@ -64,10 +55,10 @@ export function HeroSection() {
             />
           </div>
 
-          <p className="text-[15px] leading-[1.55] text-[#081740]">
+          <h1 className="text-[16px] font-medium leading-[1.55] text-[#081740]">
             Creating bold identities, memorable websites, and digital experiences
             that stand out.
-          </p>
+          </h1>
 
           <button
             type="button"
@@ -77,14 +68,10 @@ export function HeroSection() {
             <span>Get In Touch</span>
             <span>→</span>
           </button>
-
-          <p className="text-center text-[11px] font-medium tracking-[0.1em] text-[#4B556B]">
-            EST. 2025 · JAKARTA · GLOBAL REACH
-          </p>
         </div>
 
         {/* DESKTOP LAYOUT (md+) */}
-        <div className="hidden flex-col gap-12 md:flex">
+        <div className="hidden flex-col md:flex">
           {/* Asymmetric Editorial Top Row */}
           <div className="flex items-start justify-between gap-12">
             {/* Left Portrait Column */}
@@ -123,10 +110,10 @@ export function HeroSection() {
                 </span>
               </div>
 
-              <p className="text-[18px] font-medium leading-[1.48] tracking-[0.02em] text-[#081740]">
+              <h1 className="text-[18px] font-medium leading-[1.48] tracking-[0.02em] text-[#081740]">
                 CREATING BOLD IDENTITIES, MEMORABLE WEBSITES, AND DIGITAL
                 EXPERIENCES THAT STAND OUT.
-              </p>
+              </h1>
 
               <div className="flex items-center gap-6">
                 <button
@@ -155,34 +142,6 @@ export function HeroSection() {
                 </button>
               </div>
             </motion.div>
-          </div>
-
-          {/* Oversized Display Wordmark Row */}
-          <div className="flex items-end justify-between gap-8 pt-2">
-            <div className="flex flex-col gap-1 pb-3">
-              <span className="text-[11px] font-bold tracking-[0.08em] text-[#0044CC]">
-                ONE MIND. ENDLESS IDEAS.
-              </span>
-              <span className="text-[11px] font-medium tracking-[0.08em] text-[#4B556B]">
-                EST. 2025 · JAKARTA · GLOBAL REACH
-              </span>
-            </div>
-
-            <div className="overflow-hidden">
-              <motion.div
-                initial={prefersReduced ? false : { y: "100%" }}
-                animate={{ y: "0%" }}
-                transition={{ duration: 0.78, ease: [0.16, 1, 0.3, 1] }}
-                className="flex items-start gap-3"
-              >
-                <h1 className="text-[clamp(86px,10.5vw,152px)] font-black leading-[0.86] tracking-[-0.045em] text-[#081740] select-none">
-                  MARKOJAN
-                </h1>
-                <span className="mt-1 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#B8FF00] text-[18px] font-bold text-[#081740]">
-                  ©
-                </span>
-              </motion.div>
-            </div>
           </div>
         </div>
       </motion.div>

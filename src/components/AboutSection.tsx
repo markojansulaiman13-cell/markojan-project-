@@ -16,7 +16,6 @@ const RECENT_CLIENTS = [
 export function AboutSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(true);
-  const [isMuted, setIsMuted] = useState(true);
 
   const togglePlay = () => {
     const v = videoRef.current;
@@ -28,13 +27,6 @@ export function AboutSection() {
       v.pause();
       setIsPlaying(false);
     }
-  };
-
-  const toggleMute = () => {
-    const v = videoRef.current;
-    if (!v) return;
-    v.muted = !v.muted;
-    setIsMuted(v.muted);
   };
 
   return (
@@ -88,7 +80,7 @@ export function AboutSection() {
           className="max-w-[920px] text-center text-[30px] font-bold leading-[1.15] tracking-[-0.03em] md:text-[52px]"
         />
 
-        {/* 16:9 3D Metallic Logo Video Showcase */}
+        {/* 16:9 3D Metallic Logo Video Showcase (clean silent loop) */}
         <div className="group relative mt-10 aspect-video w-full max-w-[840px] overflow-hidden rounded-[22px] bg-[#081740] shadow-[0_24px_64px_rgba(8,23,64,0.16)] md:mt-14 md:rounded-[28px]">
           <video
             ref={videoRef}
@@ -103,27 +95,8 @@ export function AboutSection() {
             className="h-full w-full object-cover"
           />
 
-          {/* Subtle vignette for control legibility */}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#081740]/25 via-transparent to-[#081740]/45" />
-
-          {/* Top Showreel Pill */}
-          <div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-[#081740]/85 px-3.5 py-1.5 backdrop-blur-md md:left-6 md:top-6">
-            <span className="animate-live-dot h-2 w-2 rounded-full bg-[#B8FF00]" />
-            <span className="text-[10px] font-semibold tracking-[0.1em] text-white">
-              SHOWREEL · 3D METALLIC LOGO (1080P)
-            </span>
-          </div>
-
-          {/* Bottom Controls */}
-          <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between md:bottom-6 md:left-6 md:right-6">
-            <button
-              type="button"
-              onClick={toggleMute}
-              className="rounded-full bg-[#081740]/85 px-3.5 py-1.5 text-[10px] font-semibold tracking-[0.08em] text-white/90 backdrop-blur-md transition-colors hover:bg-[#081740] hover:text-[#B8FF00]"
-            >
-              {isMuted ? "VIDEO ASSET · MUTED LOOP" : "VIDEO ASSET · SOUND ON"}
-            </button>
-
+          {/* Bottom-Right Play / Pause Button */}
+          <div className="absolute bottom-4 right-4 md:bottom-6 md:right-6">
             <button
               type="button"
               onClick={togglePlay}
