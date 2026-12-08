@@ -1,150 +1,162 @@
 "use client";
 
-import { useRef } from "react";
-import Image from "next/image";
-import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
-import { scrollToSection } from "./SmoothScrollProvider";
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+
+const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+interface HighlightPhraseProps {
+  text: string;
+  isActive: boolean;
+  onSelect: () => void;
+  reducedMotion: boolean;
+}
+
+function HighlightPhrase({
+  text,
+  isActive,
+  onSelect,
+  reducedMotion,
+}: HighlightPhraseProps) {
+  return (
+    <span
+      role="button"
+      tabIndex={0}
+      onMouseEnter={onSelect}
+      onFocus={onSelect}
+      onClick={onSelect}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onSelect();
+        }
+      }}
+      aria-pressed={isActive}
+      className="relative inline-flex cursor-pointer items-center rounded-[8px] px-[0.22em] py-[0.04em] align-baseline transition-colors duration-300"
+    >
+      {/* Royal-Cobalt Selection Highlight Sweep */}
+      <motion.span
+        aria-hidden="true"
+        initial={false}
+        animate={{
+          scaleX: isActive ? 1 : 0,
+          opacity: isActive ? 1 : 0,
+        }}
+        transition={
+          reducedMotion
+            ? { duration: 0.18 }
+            : { duration: 0.52, ease: EASE_OUT_EXPO }
+        }
+        style={{ originX: 0 }}
+        className="pointer-events-none absolute inset-0 rounded-[8px] bg-[#0044CC]"
+      />
+
+      {/* Phrase text: transitions cleanly to Pure White (#FFFFFF) when selected */}
+      <span
+        className={`relative z-10 transition-colors duration-300 ${
+          isActive ? "text-white" : "text-[#081740]"
+        }`}
+      >
+        {text}
+      </span>
+
+      {/* Editorial Selection Cursor Caret (tracks trailing edge of active selection) */}
+      <motion.span
+        aria-hidden="true"
+        initial={false}
+        animate={{
+          opacity: isActive ? 1 : 0,
+          scaleY: isActive ? 1 : 0.4,
+        }}
+        transition={
+          reducedMotion
+            ? { duration: 0.15 }
+            : { duration: 0.38, delay: isActive ? 0.14 : 0, ease: EASE_OUT_EXPO }
+        }
+        className="pointer-events-none relative z-20 ml-[0.12em] inline-flex h-[1.06em] w-[6px] shrink-0 flex-col items-center justify-between"
+      >
+        <span className="h-[6px] w-[6px] rounded-full bg-[#B8FF00]" />
+        <span className="animate-caret-blink w-[2.5px] flex-1 rounded-full bg-[#B8FF00]" />
+        <span className="h-[6px] w-[6px] rounded-full bg-[#B8FF00]" />
+      </motion.span>
+    </span>
+  );
+}
 
 export function HeroSection() {
-  const heroRef = useRef<HTMLElement>(null);
-  const prefersReduced = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+  const prefersReduced = useReducedMotion() ?? false;
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
 
-  // Layered sticky curtain scroll behavior:
-  // As the user scrolls past Hero, the sticky Hero subtly scales down & dims
-  // while the Partner Strip + // ABOUT curtain slides up over it.
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
+  // Stop background cycling when Hero scrolls offscreen or tab is hidden
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
 
-  const heroScale = useTransform(scrollYProgress, [0, 1], [1, 0.955]);
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.9, 1], [1, 0.72, 0.45]);
-  const heroY = useTransform(scrollYProgress, [0, 1], [0, 28]);
+    const io = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { threshold: 0.15 }
+    );
+    io.observe(el);
+
+    const onVis = () => setIsVisible(!document.hidden);
+    document.addEventListener("visibilitychange", onVis);
+
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", onVis);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (prefersReduced || isPaused || !isVisible) return;
+    const timer = window.setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % 3);
+    }, 2400);
+    return () => window.clearInterval(timer);
+  }, [prefersReduced, isPaused, isVisible]);
 
   return (
     <section
       id="top"
-      ref={heroRef}
-      className="relative z-0 bg-[#F7F7F5] pt-[84px] pb-12 md:pt-[118px] md:pb-16 lg:sticky lg:top-0"
+      ref={sectionRef}
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      className="relative z-0 bg-white pt-[124px] pb-20 md:pt-[188px] md:pb-32"
     >
-      <motion.div
-        style={
-          prefersReduced
-            ? undefined
-            : { scale: heroScale, opacity: heroOpacity, y: heroY }
-        }
-        className="mx-auto max-w-[1440px] px-5 md:px-16 will-change-transform"
-      >
-        {/* MOBILE LAYOUT (< md) */}
-        <div className="flex flex-col gap-5 md:hidden">
-          <div className="inline-flex w-fit items-center gap-2 rounded-full bg-[#081740] px-3.5 py-1.5">
-            <span className="animate-live-dot h-2 w-2 rounded-full bg-[#B8FF00]" />
-            <span className="text-[10px] font-semibold tracking-[0.12em] text-white">
-              ONE MIND · ENDLESS IDEAS
-            </span>
-          </div>
-
-          <div className="relative h-[320px] w-full overflow-hidden rounded-[20px] border border-[#E2E5EC] bg-white">
-            <Image
-              src="/media/hero-portrait.png"
-              alt="Ojan — Founder of MARKOJAN PROJECT"
-              fill
-              priority
-              sizes="(max-width: 768px) 100vw, 350px"
-              className="object-cover object-top"
-            />
-          </div>
-
-          <h1 className="text-[16px] font-medium leading-[1.55] text-[#081740]">
-            Creating bold identities, memorable websites, and digital experiences
-            that stand out.
-          </h1>
-
-          <button
-            type="button"
-            onClick={() => scrollToSection("#contact")}
-            className="flex w-full items-center justify-center gap-3 rounded-full bg-[#0044CC] py-3.5 text-[14px] font-semibold text-white transition-colors duration-200 hover:bg-[#081740] hover:text-[#B8FF00] active:scale-[0.98]"
-          >
-            <span>Get In Touch</span>
-            <span>→</span>
-          </button>
-        </div>
-
-        {/* DESKTOP LAYOUT (md+) */}
-        <div className="hidden flex-col md:flex">
-          {/* Asymmetric Editorial Top Row */}
-          <div className="flex items-start justify-between gap-12">
-            {/* Left Portrait Column */}
-            <motion.div
-              initial={prefersReduced ? false : { opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="flex w-[290px] shrink-0 flex-col gap-4"
-            >
-              <div className="group relative h-[290px] w-[290px] overflow-hidden rounded-[20px] border border-[#E2E5EC] bg-white">
-                <Image
-                  src="/media/hero-portrait.png"
-                  alt="Ojan — Founder of MARKOJAN PROJECT"
-                  fill
-                  priority
-                  sizes="290px"
-                  className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                />
-              </div>
-              <p className="text-[15px] leading-[1.45] text-[#081740]">
-                For brands that demand strategy, beauty, and sharp purpose.
-              </p>
-            </motion.div>
-
-            {/* Right Studio Intro Column */}
-            <motion.div
-              initial={prefersReduced ? false : { opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-16 flex max-w-[540px] flex-col items-start gap-6"
-            >
-              <div className="inline-flex items-center gap-2.5 rounded-full bg-[#081740] px-4 py-1.5">
-                <span className="animate-live-dot h-2 w-2 rounded-full bg-[#B8FF00]" />
-                <span className="text-[11px] font-semibold tracking-[0.1em] text-white">
-                  ONE MIND · ENDLESS IDEAS · Q2 2026
-                </span>
-              </div>
-
-              <h1 className="text-[18px] font-medium leading-[1.48] tracking-[0.02em] text-[#081740]">
-                CREATING BOLD IDENTITIES, MEMORABLE WEBSITES, AND DIGITAL
-                EXPERIENCES THAT STAND OUT.
-              </h1>
-
-              <div className="flex items-center gap-6">
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("#contact")}
-                  className="group inline-flex items-center gap-3 rounded-full bg-[#0044CC] px-7 py-3.5 text-[14px] font-semibold text-white transition-all duration-200 hover:bg-[#081740] hover:text-[#B8FF00] active:scale-95"
-                >
-                  <span>Get In Touch</span>
-                  <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">
-                    →
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("#work")}
-                  className="group flex flex-col items-start gap-1 py-1 text-[14px] font-medium text-[#081740] transition-colors duration-200 hover:text-[#0044CC]"
-                >
-                  <span className="flex items-center gap-2.5">
-                    <span>Selected Work</span>
-                    <span className="inline-block transition-transform duration-200 group-hover:translate-y-0.5">
-                      ↓
-                    </span>
-                  </span>
-                  <span className="h-[1.5px] w-full bg-[#081740] transition-colors duration-200 group-hover:bg-[#0044CC]" />
-                </button>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </motion.div>
+      <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-center px-5 md:px-16">
+        <motion.h1
+          initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
+          className="max-w-[980px] text-center text-[30px] font-bold leading-[1.24] tracking-[-0.03em] text-[#081740] sm:text-[42px] md:text-[56px] md:leading-[1.18]"
+        >
+          <span>Creating </span>
+          <HighlightPhrase
+            text="bold identities,"
+            isActive={activeIdx === 0}
+            onSelect={() => setActiveIdx(0)}
+            reducedMotion={prefersReduced}
+          />{" "}
+          <br className="hidden sm:inline" />
+          <HighlightPhrase
+            text="memorable websites,"
+            isActive={activeIdx === 1}
+            onSelect={() => setActiveIdx(1)}
+            reducedMotion={prefersReduced}
+          />
+          <span> and digital </span>
+          <br className="hidden sm:inline" />
+          <HighlightPhrase
+            text="experiences that stand out."
+            isActive={activeIdx === 2}
+            onSelect={() => setActiveIdx(2)}
+            reducedMotion={prefersReduced}
+          />
+        </motion.h1>
+      </div>
     </section>
   );
 }

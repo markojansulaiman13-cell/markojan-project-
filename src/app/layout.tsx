@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F7F7F5",
+  themeColor: "#FFFFFF",
   width: "device-width",
   initialScale: 1,
 };
@@ -60,7 +60,7 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap"
         />
       </head>
-      <body className="font-sans antialiased bg-[#F7F7F5] text-[#081740]">
+      <body className="font-sans antialiased bg-white text-[#081740]">
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>
     </html>

@@ -1,87 +1,88 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ScrollRevealText } from "./ScrollRevealText";
-import { scrollToSection } from "./SmoothScrollProvider";
 
 const RECENT_CLIENTS = [
-  { name: "Bardahl", src: "/media/client-bardahl.png", width: 112, height: 85, cls: "h-10 md:h-11" },
-  { name: "PanaOIL", src: "/media/client-panaoil.png", width: 130, height: 48, cls: "h-8 md:h-9" },
-  { name: "8Infini", src: "/media/client-8infini.png", width: 92, height: 46, cls: "h-7 md:h-8" },
-  { name: "Creativision", src: "/media/client-creativision.png", width: 184, height: 27, cls: "h-5 md:h-[22px]" },
-  { name: "Jejak.in", src: "/media/client-jejakin.png", width: 100, height: 40, cls: "h-7 md:h-8" },
+  { name: "Bardahl", src: "/media/client-bardahl.png", width: 112, height: 85, cls: "h-9 md:h-11" },
+  { name: "PanaOIL", src: "/media/client-panaoil.png", width: 130, height: 48, cls: "h-7 md:h-9" },
+  { name: "8Infini", src: "/media/client-8infini.png", width: 92, height: 46, cls: "h-6 md:h-8" },
+  { name: "Creativision", src: "/media/client-creativision.png", width: 184, height: 27, cls: "h-[18px] md:h-[22px]" },
+  { name: "Jejak.in", src: "/media/client-jejakin.png", width: 100, height: 40, cls: "h-6 md:h-8" },
 ];
 
 export function AboutSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(true);
+  const [userPaused, setUserPaused] = useState(false);
+
+  // Pause offscreen showreel automatically to save decode/battery
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!v) return;
+        if (entry.isIntersecting) {
+          if (!userPaused) {
+            v.play().catch(() => {});
+          }
+        } else if (!v.paused) {
+          v.pause();
+        }
+      },
+      { threshold: 0.15 }
+    );
+    io.observe(v);
+    return () => io.disconnect();
+  }, [userPaused]);
 
   const togglePlay = () => {
     const v = videoRef.current;
     if (!v) return;
     if (v.paused) {
+      setUserPaused(false);
       v.play().catch(() => {});
       setIsPlaying(true);
     } else {
+      setUserPaused(true);
       v.pause();
       setIsPlaying(false);
     }
   };
 
   return (
-    <div className="relative z-10 bg-[#F7F7F5] shadow-[0_-24px_60px_rgba(8,23,64,0.06)]">
-      {/* Recent Work Client Logo Strip — Top Edge of the Curtain */}
-      <div className="border-y border-[#E2E5EC] bg-white">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-5 py-6 md:flex-row md:items-center md:justify-between md:gap-12 md:px-16 md:py-7">
-          <div className="shrink-0 text-[11px] font-bold leading-[1.5] tracking-[0.12em] text-[#4B556B] md:w-[150px]">
+    <div className="relative z-10 bg-white">
+      {/* Recent Work Client Logo Strip — Clean Static Responsive Layout (Zero Edge Clipping) */}
+      <div className="border-y border-[#E2E5EC] bg-[#F7F7F5]">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-5 px-5 py-7 md:flex-row md:items-center md:justify-between md:gap-12 md:px-16 md:py-8">
+          <span className="shrink-0 text-[11px] font-bold tracking-[0.12em] text-[#5B657A]">
             RECENT WORK
-          </div>
-          <div className="marquee-pause-hover relative flex-1 overflow-hidden">
-            <div className="animate-marquee-partners items-center">
-              {[0, 1].map((loop) => (
-                <div
-                  key={loop}
-                  className="flex shrink-0 items-center gap-12 pr-12 md:gap-16 md:pr-16"
-                  aria-hidden={loop === 1}
-                >
-                  {RECENT_CLIENTS.map((client) => (
-                    <div
-                      key={`${loop}-${client.name}`}
-                      className="flex shrink-0 items-center justify-center"
-                    >
-                      <Image
-                        src={client.src}
-                        alt={client.name}
-                        width={client.width}
-                        height={client.height}
-                        className={`${client.cls} w-auto object-contain grayscale opacity-70 transition-all duration-300 hover:scale-105 hover:grayscale-0 hover:opacity-100`}
-                      />
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
+          </span>
+          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-5 md:justify-end md:gap-x-14">
+            {RECENT_CLIENTS.map((client) => (
+              <div
+                key={client.name}
+                className="flex shrink-0 items-center justify-center"
+              >
+                <Image
+                  src={client.src}
+                  alt={client.name}
+                  width={client.width}
+                  height={client.height}
+                  className={`${client.cls} w-auto object-contain opacity-80 grayscale transition-all duration-300 hover:scale-105 hover:opacity-100 hover:grayscale-0`}
+                />
+              </div>
+            ))}
           </div>
         </div>
       </div>
 
-      {/* // ABOUT Section */}
-      <section
-        id="about"
-        className="mx-auto flex max-w-[1440px] flex-col items-center px-5 py-16 md:px-16 md:py-28"
-      >
-        <span className="mb-4 text-[11px] font-bold tracking-[0.12em] text-[#0044CC]">
-          // ABOUT
-        </span>
-
-        <ScrollRevealText
-          text="Creative thinking. Digital impact. Bridging design, technology, and creative curiosity into lasting digital products."
-          className="max-w-[920px] text-center text-[30px] font-bold leading-[1.15] tracking-[-0.03em] md:text-[52px]"
-        />
-
-        {/* 16:9 3D Metallic Logo Video Showcase (clean silent loop) */}
-        <div className="group relative mt-10 aspect-video w-full max-w-[840px] overflow-hidden rounded-[22px] bg-[#081740] shadow-[0_24px_64px_rgba(8,23,64,0.16)] md:mt-14 md:rounded-[28px]">
+      {/* Studio Introduction — Full-Bleed 3D Showreel FIRST + Centered Scroll-Reveal Manifesto */}
+      <section id="about" className="bg-white pb-12 md:pb-16">
+        {/* Full-bleed edge-to-edge 3D Metallic Logo Video Showcase (clean silent loop) */}
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#081740] md:aspect-[16/9] md:max-h-[848px]">
           <video
             ref={videoRef}
             src="/media/showreel-3d-logo.mp4"
@@ -95,13 +96,13 @@ export function AboutSection() {
             className="h-full w-full object-cover"
           />
 
-          {/* Bottom-Right Play / Pause Button */}
-          <div className="absolute bottom-4 right-4 md:bottom-6 md:right-6">
+          {/* Bottom-Right Play / Pause Button (44x44px min touch target) */}
+          <div className="absolute bottom-4 right-4 md:bottom-7 md:right-8">
             <button
               type="button"
               onClick={togglePlay}
               aria-label={isPlaying ? "Pause showreel" : "Play showreel"}
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-[#B8FF00] text-[#081740] shadow-lg transition-transform duration-200 hover:scale-110 active:scale-95 md:h-13 md:w-13"
+              className="flex h-12 w-12 items-center justify-center rounded-full bg-[#B8FF00] text-[#081740] shadow-lg transition-transform duration-200 hover:scale-105 active:scale-95 md:h-14 md:w-14"
             >
               {isPlaying ? (
                 <svg
@@ -129,22 +130,16 @@ export function AboutSection() {
           </div>
         </div>
 
-        <p className="mt-8 max-w-[600px] text-center text-[14px] leading-[1.7] text-[#4B556B] md:mt-10 md:text-[16px]">
-          I live in Jakarta — bridging design, technology, and creative
-          curiosity to craft digital products that solve real problems and leave
-          a lasting impression.
-        </p>
-
-        <button
-          type="button"
-          onClick={() => scrollToSection("#services")}
-          className="group mt-7 inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#0044CC] px-8 py-4 text-[14px] font-semibold text-white transition-all duration-200 hover:bg-[#081740] hover:text-[#B8FF00] active:scale-95 md:w-auto"
-        >
-          <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">
-            →
-          </span>
-          <span>Explore Capabilities</span>
-        </button>
+        {/* Centered 3-Line Manifesto Headline (no banned kicker) */}
+        <div className="mx-auto flex max-w-[1440px] flex-col items-center px-5 pt-12 md:px-16 md:pt-20">
+          <h2 className="text-center text-[28px] font-bold leading-[1.15] tracking-[-0.03em] text-[#081740] md:text-[54px]">
+            Creative thinking. Digital impact.
+          </h2>
+          <ScrollRevealText
+            text="Bridging design, technology, and creative curiosity into lasting digital products."
+            className="mt-3 max-w-[840px] text-center text-[20px] font-bold leading-[1.28] tracking-[-0.025em] md:mt-4 md:text-[40px]"
+          />
+        </div>
       </section>
     </div>
   );

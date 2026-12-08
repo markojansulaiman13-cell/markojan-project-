@@ -1,7 +1,13 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useScroll, useTransform, useReducedMotion, type MotionValue } from "framer-motion";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useReducedMotion,
+  type MotionValue,
+} from "framer-motion";
 
 interface ScrollRevealTextProps {
   text: string;
@@ -17,10 +23,10 @@ function Word({
   range: [number, number];
   progress: MotionValue<number>;
 }) {
-  const opacity = useTransform(progress, range, [0.22, 1]);
+  const opacity = useTransform(progress, range, [0.35, 1]);
   return (
     <span className="relative mr-[0.26em] inline-block">
-      <span className="text-[#C4CBD9]" aria-hidden="true">
+      <span className="text-[#68738A]" aria-hidden="true">
         {word}
       </span>
       <motion.span
@@ -33,12 +39,15 @@ function Word({
   );
 }
 
-export function ScrollRevealText({ text, className = "" }: ScrollRevealTextProps) {
+export function ScrollRevealText({
+  text,
+  className = "",
+}: ScrollRevealTextProps) {
   const ref = useRef<HTMLParagraphElement>(null);
   const prefersReduced = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ["start 84%", "center 44%"],
+    offset: ["start 86%", "center 46%"],
   });
 
   if (prefersReduced) {
