@@ -71,6 +71,7 @@ export function AboutSection() {
                   alt={client.name}
                   width={client.width}
                   height={client.height}
+                  priority
                   className={`${client.cls} w-auto object-contain opacity-80 grayscale transition-all duration-300 hover:scale-105 hover:opacity-100 hover:grayscale-0`}
                 />
               </div>

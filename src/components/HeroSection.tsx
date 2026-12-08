@@ -32,7 +32,7 @@ function HighlightPhrase({
         }
       }}
       aria-pressed={isActive}
-      className="relative inline-flex cursor-pointer items-center rounded-[8px] px-[0.22em] py-[0.04em] align-baseline transition-colors duration-300"
+      className="relative inline-flex cursor-pointer items-center rounded-[8px] px-[0.18em] py-[0.04em] align-baseline transition-colors duration-300"
     >
       {/* Royal-Cobalt Selection Highlight Sweep */}
       <motion.span
@@ -60,7 +60,7 @@ function HighlightPhrase({
         {text}
       </span>
 
-      {/* Editorial Selection Cursor Caret (tracks trailing edge of active selection) */}
+      {/* Editorial Selection Cursor Caret (overlay at trailing edge, zero layout shift) */}
       <motion.span
         aria-hidden="true"
         initial={false}
@@ -73,7 +73,7 @@ function HighlightPhrase({
             ? { duration: 0.15 }
             : { duration: 0.38, delay: isActive ? 0.14 : 0, ease: EASE_OUT_EXPO }
         }
-        className="pointer-events-none relative z-20 ml-[0.12em] inline-flex h-[1.06em] w-[6px] shrink-0 flex-col items-center justify-between"
+        className="pointer-events-none absolute right-[0.04em] top-[0.06em] z-20 inline-flex h-[1.04em] w-[6px] flex-col items-center justify-between"
       >
         <span className="h-[6px] w-[6px] rounded-full bg-[#B8FF00]" />
         <span className="animate-caret-blink w-[2.5px] flex-1 rounded-full bg-[#B8FF00]" />

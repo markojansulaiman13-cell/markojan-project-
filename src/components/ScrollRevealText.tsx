@@ -23,7 +23,7 @@ function Word({
   range: [number, number];
   progress: MotionValue<number>;
 }) {
-  const opacity = useTransform(progress, range, [0.35, 1]);
+  const opacity = useTransform(progress, range, [0.58, 1]);
   return (
     <span className="relative mr-[0.26em] inline-block">
       <span className="text-[#68738A]" aria-hidden="true">
