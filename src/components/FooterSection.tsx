@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 
 const SOCIALS = [
@@ -62,13 +61,13 @@ export function FooterSection() {
 
   return (
     <footer id="contact" className="relative z-10 bg-white text-[#081740]">
-      <div className="mx-auto max-w-[1440px] px-5 pb-10 pt-12 md:px-16 md:pb-12 md:pt-16">
-        {/* Top 2-Column Editorial Row (Unified Desktop & Mobile) */}
-        <div className="flex flex-col justify-between gap-10 md:flex-row md:items-start">
-          {/* Left: Start a Conversation + 44x44 Social Circles */}
-          <div className="flex flex-col gap-5">
+      <div className="mx-auto max-w-[1440px] px-5 pb-10 pt-12 md:px-16 md:pb-12 md:pt-14">
+        {/* Top 2-Column Editorial Row (Comment #48 — Oversized brandmark & extra gap removed) */}
+        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-start">
+          {/* Left: Let's connect with me! + 44x44 Social Circles */}
+          <div className="flex flex-col gap-4">
             <h2 className="text-[18px] font-bold text-[#081740]">
-              Start a Conversation
+              Let&apos;s connect with me!
             </h2>
 
             <div className="flex items-center gap-3">
@@ -100,30 +99,12 @@ export function FooterSection() {
               >
                 MARKOJANSULAIMAN13@GMAIL.COM
               </button>
-              <span className="inline-flex items-center gap-2 text-[#0044CC]">
-                <span className="h-2 w-2 rounded-full bg-[#B8FF00]" />
-                OPEN FOR SELECTED PROJECTS
-              </span>
             </div>
           </div>
         </div>
 
-        {/* Oversized Brandmark Row */}
-        <div className="mt-10 flex items-center justify-between gap-4 border-y border-[#E2E5EC] py-8 md:mt-12 md:py-12">
-          <Image
-            src="/media/logo-navy.png"
-            alt="MARKOJAN Monogram"
-            width={162}
-            height={100}
-            className="h-10 w-auto object-contain sm:h-14 md:h-[96px]"
-          />
-          <span className="select-none text-[clamp(44px,11vw,156px)] font-black leading-[0.86] tracking-[-0.045em] text-[#081740]">
-            MARKOJAN
-          </span>
-        </div>
-
-        {/* Bottom Legal Row (WCAG AA #5B657A) */}
-        <div className="mt-7 flex flex-col justify-between gap-2 text-[12px] text-[#5B657A] sm:flex-row sm:items-center md:mt-8 md:text-[13px]">
+        {/* Single Clean Divider + Bottom Legal Row (WCAG AA #5B657A) */}
+        <div className="mt-10 flex flex-col justify-between gap-2 border-t border-[#E2E5EC] pt-7 text-[12px] text-[#5B657A] sm:flex-row sm:items-center md:text-[13px]">
           <span>© 2026 MARKOJAN PROJECT. All rights reserved.</span>
           <span>One mind. Endless ideas. · Jakarta, Indonesia</span>
         </div>

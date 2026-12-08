@@ -7,8 +7,8 @@ import { scrollToSection } from "./SmoothScrollProvider";
 
 const NAV_LINKS = [
   { label: "Work", href: "#work" },
-  { label: "About", href: "#about" },
   { label: "Gallery", href: "#gallery" },
+  { label: "About", href: "#about" },
 ];
 
 const DRAWER_LINKS = [
@@ -80,7 +80,7 @@ export function Navbar() {
             </span>
           </a>
 
-          {/* Desktop Minimal Navigation (Work · About · Gallery) */}
+          {/* Desktop Minimal Navigation (Work · Gallery · About) */}
           <nav
             aria-label="Primary navigation"
             className="hidden items-center gap-9 md:flex"

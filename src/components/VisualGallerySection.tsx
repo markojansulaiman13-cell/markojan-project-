@@ -70,7 +70,6 @@ export function VisualGallerySection() {
   useEffect(() => {
     if (activeIndex === null) return;
 
-    // Move keyboard focus into dialog and restore on close
     closeBtnRef.current?.focus();
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -99,20 +98,6 @@ export function VisualGallerySection() {
     };
   }, [activeIndex]);
 
-  const showPrev = () => {
-    setActiveIndex((prev) =>
-      prev === null
-        ? 0
-        : (prev - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length
-    );
-  };
-
-  const showNext = () => {
-    setActiveIndex((prev) =>
-      prev === null ? 0 : (prev + 1) % GALLERY_ITEMS.length
-    );
-  };
-
   return (
     <section
       id="gallery"
@@ -120,7 +105,7 @@ export function VisualGallerySection() {
       className="relative z-10 bg-white pb-16 pt-4 md:pb-24 md:pt-8"
     >
       <div className="mx-auto max-w-[1440px] px-5 md:px-16">
-        {/* 2x3 Square Grid on Mobile, 1x6 Row on Desktop */}
+        {/* 2x3 Square Grid on Mobile, 1x6 Row on Desktop (Bug #51 fixed: explicit aspect-square on inner surface + outer hover:z-30) */}
         <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-6 md:gap-4">
           {GALLERY_ITEMS.map((item, idx) => (
             <button
@@ -131,38 +116,35 @@ export function VisualGallerySection() {
                 setActiveIndex(idx);
               }}
               aria-label={`Open larger view: ${item.title}`}
-              className="group relative aspect-square w-full cursor-pointer rounded-[16px] text-left focus-visible:z-20"
+              className="group relative block w-full cursor-pointer rounded-[16px] text-left hover:z-30 focus-visible:z-30"
             >
-              {/* Inner surface carries zoom + rotate(-10deg) so outer hit target never flickers */}
-              <span
-                className={`relative block h-full w-full overflow-hidden rounded-[14px] border border-[#E2E5EC] bg-[#EEF1F7] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] md:rounded-[16px] ${
+              {/* Explicit aspect-square on motion.div prevents 0px collapse inside <button> & keeps hit target rock-solid */}
+              <motion.div
+                whileHover={
                   prefersReduced
-                    ? "group-hover:border-[#0044CC] group-hover:shadow-[0_12px_28px_rgba(8,23,64,0.12)]"
-                    : "group-hover:z-20 group-hover:scale-[1.08] group-hover:-rotate-[10deg] group-hover:border-[#0044CC] group-hover:shadow-[0_18px_36px_rgba(8,23,64,0.18)]"
-                }`}
+                    ? undefined
+                    : { scale: 1.08, rotate: -10 }
+                }
+                whileTap={
+                  prefersReduced ? undefined : { scale: 0.98, rotate: -4 }
+                }
+                transition={{ duration: 0.32, ease: EASE_OUT_EXPO }}
+                className="relative aspect-square w-full overflow-hidden rounded-[14px] border border-[#E2E5EC] bg-[#EEF1F7] transition-[border-color,box-shadow] duration-300 group-hover:border-[#0044CC] group-hover:shadow-[0_18px_36px_rgba(8,23,64,0.18)] md:rounded-[16px]"
               >
                 <Image
                   src={item.image}
                   alt={item.alt}
                   fill
-                  sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 220px"
+                  sizes="(max-width: 640px) 48vw, (max-width: 768px) 32vw, 220px"
                   className="object-cover"
                 />
-
-                {/* Subtle Expand Indicator Badge */}
-                <span
-                  aria-hidden="true"
-                  className="absolute bottom-3 left-3 flex h-8 w-8 items-center justify-center rounded-full border border-[#E2E5EC] bg-white/95 text-[14px] font-bold text-[#081740] shadow-sm transition-colors duration-200 group-hover:border-[#0044CC] group-hover:bg-[#0044CC] group-hover:text-white"
-                >
-                  ↗
-                </span>
-              </span>
+              </motion.div>
             </button>
           ))}
         </div>
       </div>
 
-      {/* Expanded Full-Page Image Lightbox Modal */}
+      {/* Expanded Full-Page Image Lightbox Modal (White Canvas + Top-Right Stage Exit Button — Comment #50) */}
       <AnimatePresence>
         {activeItem && activeIndex !== null && (
           <motion.div
@@ -174,39 +156,30 @@ export function VisualGallerySection() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
             onClick={() => setActiveIndex(null)}
-            className="fixed inset-0 z-50 flex flex-col justify-between bg-[#081740]/95 p-5 text-white backdrop-blur-md md:p-10"
+            className="fixed inset-0 z-50 flex flex-col justify-between bg-white/98 p-5 text-[#081740] backdrop-blur-md md:p-10"
           >
             {/* Top Bar */}
             <div
               onClick={(e) => e.stopPropagation()}
               className="mx-auto flex w-full max-w-[1312px] items-center justify-between gap-4"
             >
-              <span className="text-[12px] font-semibold tracking-[0.1em] text-[#A6B1C9]">
-                MARKOJAN PROJECT · GALLERY · 0{activeIndex + 1} / 0
-                {GALLERY_ITEMS.length}
+              <span className="text-[12px] font-semibold tracking-[0.1em] text-[#5B657A]">
+                MARKOJAN PROJECT · EXPANDED IMAGE PREVIEW · 0{activeIndex + 1} /
+                0{GALLERY_ITEMS.length}
               </span>
-              <button
-                ref={closeBtnRef}
-                type="button"
-                aria-label="Close expanded image preview"
-                onClick={() => setActiveIndex(null)}
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#B8FF00] bg-[#13265A] text-[16px] font-bold text-white transition-colors duration-200 hover:bg-[#B8FF00] hover:text-[#081740]"
-              >
-                ✕
-              </button>
             </div>
 
-            {/* Large Expanded Image Stage */}
+            {/* Large Expanded Image Stage with Top-Right Exit (✕) Button */}
             <div
               onClick={(e) => e.stopPropagation()}
-              className="mx-auto my-4 flex w-full max-w-[1120px] flex-1 items-center justify-center"
+              className="mx-auto my-4 flex w-full max-w-[1080px] flex-1 items-center justify-center"
             >
               <motion.div
                 key={activeItem.id}
                 initial={
                   prefersReduced
                     ? { opacity: 0 }
-                    : { opacity: 0, scale: 0.92, rotate: -2 }
+                    : { opacity: 0, scale: 0.93, rotate: -2 }
                 }
                 animate={
                   prefersReduced
@@ -217,54 +190,49 @@ export function VisualGallerySection() {
                   prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96 }
                 }
                 transition={{ duration: 0.34, ease: EASE_OUT_EXPO }}
-                className="relative aspect-[16/10] max-h-[68vh] w-full overflow-hidden rounded-[20px] border border-[#283B73] bg-[#EEF1F7] shadow-2xl md:rounded-[24px]"
+                className="relative aspect-[16/10] max-h-[70vh] w-full overflow-hidden rounded-[20px] border border-[#E2E5EC] bg-[#EEF1F7] shadow-[0_24px_64px_rgba(8,23,64,0.12)] md:rounded-[24px]"
               >
                 <Image
                   src={activeItem.image}
                   alt={activeItem.alt}
                   fill
                   priority
-                  sizes="(max-width: 768px) 100vw, 1120px"
+                  sizes="(max-width: 768px) 100vw, 1080px"
                   className="object-cover"
                 />
+
+                {/* Top-Right Exit Button (44x44px — Comment #50) */}
+                <button
+                  ref={closeBtnRef}
+                  type="button"
+                  aria-label="Close expanded image preview"
+                  onClick={() => setActiveIndex(null)}
+                  className="absolute right-3.5 top-3.5 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-[#081740] text-[16px] font-bold text-white shadow-lg transition-all duration-200 hover:scale-105 hover:bg-[#0044CC] active:scale-95 md:right-5 md:top-5"
+                >
+                  ✕
+                </button>
               </motion.div>
             </div>
 
-            {/* Bottom Caption & Prev/Next Controls (44x44px min targets) */}
+            {/* Bottom Caption Row */}
             <div
               onClick={(e) => e.stopPropagation()}
-              className="mx-auto flex w-full max-w-[1312px] flex-wrap items-center justify-between gap-4"
+              className="mx-auto flex w-full max-w-[1312px] items-center justify-between gap-4"
             >
               <div>
-                <p className="text-[11px] font-semibold tracking-[0.1em] text-[#B8FF00]">
+                <p className="text-[11px] font-semibold tracking-[0.1em] text-[#0044CC]">
                   {activeItem.category}
                 </p>
                 <h3
                   id="gallery-lightbox-title"
-                  className="mt-0.5 text-[15px] font-semibold text-white md:text-[18px]"
+                  className="mt-0.5 text-[14px] font-semibold text-[#081740] md:text-[16px]"
                 >
                   {activeItem.title}
                 </h3>
               </div>
-
-              <div className="flex items-center gap-3">
-                <button
-                  type="button"
-                  aria-label="Previous image"
-                  onClick={showPrev}
-                  className="flex h-11 w-11 items-center justify-center rounded-full bg-[#13265A] text-[16px] font-bold text-white transition-colors duration-200 hover:bg-[#0044CC]"
-                >
-                  ←
-                </button>
-                <button
-                  type="button"
-                  aria-label="Next image"
-                  onClick={showNext}
-                  className="flex h-11 w-11 items-center justify-center rounded-full bg-[#B8FF00] text-[16px] font-bold text-[#081740] transition-colors duration-200 hover:bg-white"
-                >
-                  →
-                </button>
-              </div>
+              <span className="hidden text-[12px] text-[#5B657A] sm:inline">
+                Use ← / → or Esc to close
+              </span>
             </div>
           </motion.div>
         )}
